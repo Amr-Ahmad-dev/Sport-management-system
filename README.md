@@ -1,404 +1,313 @@
+<div align="center">
+
 # Sports Management System
 
-### A Java desktop application built around hierarchical data management, custom Trie indexing, reusable algorithms, and controlled ownership.
+### Java · Data Structures · Algorithms · Object-Oriented Design
 
-<p align="center">
+A desktop sports management application built around a custom Trie index, hierarchical ownership, reusable search and sorting algorithms, and centralized data consistency.
 
-**Java · Swing · Data Structures · Algorithms · Trie · Search · Sorting · OOP**
+<br>
 
-</p>
+[![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat-square\&logo=openjdk\&logoColor=white)](https://www.oracle.com/java/)
+[![Swing](https://img.shields.io/badge/GUI-Swing-4B6EAF?style=flat-square)](https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/module-summary.html)
+[![Data Structures](https://img.shields.io/badge/Data_Structure-Custom_Trie-6C5CE7?style=flat-square)](#custom-trie)
+[![Algorithms](https://img.shields.io/badge/Algorithms-Search_%26_Sorting-2E8B57?style=flat-square)](#algorithms)
+[![Status](https://img.shields.io/badge/Status-Completed-2E8B57?style=flat-square)](#)
 
-<p align="center">
-
-A technical project focused on designing a maintainable data-management architecture while implementing core data structures and algorithms from the ground up.
-
-</p>
+</div>
 
 ---
 
-## 📌 Overview
+## At a glance
 
-The **Sports Management System** is a Java Swing desktop application for managing a hierarchical sports domain:
+<table>
+<tr>
+<td width="25%" align="center">
+
+**3**
+
+<br>
+
+Entity levels
+
+<sub>Sport → Club → Member</sub>
+
+</td>
+<td width="25%" align="center">
+
+**2**
+
+<br>
+
+Global indexes
+
+<sub>Name + ID</sub>
+
+</td>
+<td width="25%" align="center">
+
+**3**
+
+<br>
+
+Search strategies
+
+<sub>Trie · Linear · Binary</sub>
+
+</td>
+<td width="25%" align="center">
+
+**3**
+
+<br>
+
+Sorting algorithms
+
+<sub>Bubble · Selection · Merge</sub>
+
+</td>
+</tr>
+</table>
+
+---
+
+## What is this?
+
+The **Sports Management System** is a Java Swing application for managing Sports, Clubs, and Members in a three-level hierarchy.
+
+The project was designed as more than a CRUD interface. The main goal was to combine **data structures, algorithms, object-oriented design, and application-level consistency** into one working system.
+
+The application maintains:
+
+* a master collection of each entity type,
+* a shared name index,
+* a shared ID index,
+* parent-child relationships,
+* and reusable search and sorting operations.
+
+The interesting part of the project is how these structures are kept synchronized.
+
+---
+
+## Architecture
+
+<table>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>Examples</th>
+</tr>
+
+<tr>
+<td><b>GUI</b></td>
+<td>User interaction and presentation</td>
+<td>Java Swing</td>
+</tr>
+
+<tr>
+<td><b>DataStore</b></td>
+<td>Coordinates operations and consistency</td>
+<td>CRUD · validation · indexes · rollback</td>
+</tr>
+
+<tr>
+<td><b>Domain</b></td>
+<td>Represents the sports hierarchy</td>
+<td>Sport · Club · Member</td>
+</tr>
+
+<tr>
+<td><b>Indexes</b></td>
+<td>Provides key-based lookup</td>
+<td>Name Trie · ID Trie</td>
+</tr>
+
+<tr>
+<td><b>Algorithms</b></td>
+<td>Search and ordering operations</td>
+<td>Linear · Binary · Bubble · Selection · Merge</td>
+</tr>
+</table>
+
+### The data model
+
+<table>
+<tr>
+<td align="center"><b>Sport</b></td>
+<td align="center">owns</td>
+<td align="center"><b>Club</b></td>
+<td align="center">owns</td>
+<td align="center"><b>Member</b></td>
+</tr>
+</table>
+
+The ownership rule is deliberately local:
+
+> A `Sport` manages its Clubs. A `Club` manages its Members. `DataStore` coordinates operations that span multiple structures.
+
+This avoids making the top-level entity responsible for every object beneath it.
+
+---
+
+## The central design
+
+The application keeps two concepts separate:
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Domain ownership
+
+Objects represent relationships:
 
 ```text
 Sport
- └── Club
-      └── Member
+ └─ Club
+     └─ Member
 ```
 
-The project goes beyond basic CRUD functionality.
+Used for:
 
-Its main focus is the design of a **layered data-management system** where:
+* parent-child navigation
+* cascade deletion
+* local relationship management
 
-* domain entities own their immediate children,
-* a central `DataStore` coordinates global consistency,
-* custom Trie structures provide indexed lookup,
-* searching and sorting algorithms are reusable,
-* modifications preserve index consistency,
-* deletion propagates through the ownership hierarchy,
-* and implementation details remain hidden behind controlled interfaces.
+</td>
 
-The result is a system designed around **separation of responsibility, controlled ownership, reusable algorithms, and explicit complexity tradeoffs**.
+<td width="50%" valign="top">
+
+### Global indexing
+
+`DataStore` maintains:
+
+```text
+Name Trie
+ID Trie
+```
+
+Used for:
+
+* duplicate detection
+* indexed lookup
+* keeping key-based access independent of collection size
+
+</td>
+</tr>
+</table>
+
+This gives the system a useful separation:
+
+**objects own relationships; `DataStore` owns consistency.**
 
 ---
 
-## ✨ Key Features
+# Custom Trie
 
-* 🏗️ Layered object-oriented architecture
-* 🌳 Hierarchical `Sport → Club → Member` ownership
-* 🔎 Custom Trie indexing for names and IDs
-* ⚡ Indexed lookup independent of the number of stored entities
-* 🔍 Linear and binary search
-* 📊 Bubble, Selection, and Merge Sort
-* 🔄 CRUD operations with consistency validation
-* 🛡️ Duplicate ID and name detection
-* ↩️ Rollback when multi-step updates fail
-* 🗑️ Cascade deletion through the ownership hierarchy
-* 🧩 Generic sorting using `Comparator`
-* 🖥️ Java Swing graphical interface
-* ♻️ Reusable algorithm implementations
-* 📦 Master collections separated from indexing structures
+The project implements its own Trie rather than relying entirely on a built-in map.
 
----
+There are two Trie indexes:
 
-# 🧠 Architecture
+| Index         | Keys               |
+| ------------- | ------------------ |
+| **Name Trie** | Entity names       |
+| **ID Trie**   | Entity identifiers |
 
-The system is organized around distinct responsibilities rather than placing all logic inside the GUI or domain objects.
+Both indexes are shared across the three entity types.
+
+That means the application does **not** need:
 
 ```text
-┌─────────────────────────────────────────────┐
-│                  GUI Layer                  │
-│                                             │
-│               Java Swing UI                 │
-│                                             │
-│   Sports │ Clubs │ Members │ Search │ Sort │
-└──────────────────────┬──────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────┐
-│              Application Layer              │
-│                                             │
-│                  DataStore                  │
-│                                             │
-│ CRUD │ Validation │ Consistency │ Rollback │
-└──────────────┬───────────────────┬──────────┘
-               │                   │
-               ▼                   ▼
-┌──────────────────────┐   ┌───────────────────┐
-│    Domain Layer      │   │    Index Layer    │
-│                      │   │                   │
-│ Sport                │   │     Name Trie     │
-│  └── Club            │   │      ID Trie      │
-│       └── Member     │   │                   │
-└──────────────────────┘   └───────────────────┘
-               │                   │
-               └─────────┬─────────┘
-                         ▼
-┌─────────────────────────────────────────────┐
-│              Algorithm Layer                │
-│                                             │
-│ Linear Search │ Binary Search               │
-│ Bubble Sort   │ Selection Sort │ Merge Sort │
-└─────────────────────────────────────────────┘
+SportNameTrie
+ClubNameTrie
+MemberNameTrie
 ```
 
-### Design principle
-
-> **Each layer should know what it needs from another layer, not how that layer implements it.**
-
-This keeps implementation details localized and prevents higher-level components from becoming tightly coupled to lower-level data structures.
-
----
-
-# 🏗️ Ownership Model
-
-The core domain follows a strict hierarchical ownership model:
-
-```text
-Sport
- │
- └── owns Clubs
-       │
-       └── owns Members
-```
-
-Each entity is responsible primarily for its **immediate children**.
-
-### Sport
-
-Responsible for its collection of:
-
-```text
-Club
-```
-
-### Club
-
-Responsible for its collection of:
-
-```text
-Member
-```
-
-### Member
-
-Maintains a reference to its parent:
-
-```text
-Club
-```
-
-This produces two complementary directions of relationship:
-
-```text
-Downward ownership
-
-Sport → Club → Member
-```
-
-and:
-
-```text
-Upward references
-
-Member → Club → Sport
-```
-
-The downward structure supports traversal and cascade operations, while upward references provide contextual parent information.
-
----
-
-# 🎯 Why Ownership Is Controlled
-
-A common architectural mistake is allowing every object to directly manipulate every other object.
-
-For example, a `Sport` should not need to implement:
-
-```text
-addMember()
-removeMember()
-searchMember()
-sortMember()
-```
-
-Those operations belong at the appropriate lower level.
+and another three structures for IDs.
 
 Instead:
 
 ```text
-Sport
- └── manages Clubs
-
-Club
- └── manages Members
-```
-
-This keeps each interface smaller and limits how much each component must understand about the rest of the system.
-
-The resulting structure is **compositional rather than globally interconnected**.
-
----
-
-# 🗄️ DataStore
-
-`DataStore` acts as the application's central consistency manager.
-
-It coordinates:
-
-* master entity collections,
-* indexes,
-* CRUD operations,
-* validation,
-* parent-child relationships,
-* duplicate detection,
-* cascade deletion,
-* and multi-step updates.
-
-Conceptually:
-
-```text
-                    DataStore
-                       │
-          ┌────────────┼────────────┐
-          │            │            │
-          ▼            ▼            ▼
-     Master Lists   Name Trie     ID Trie
-          │            │            │
-          └────────────┼────────────┘
-                       │
-                       ▼
-                Domain Objects
-```
-
-The important distinction is:
-
-> **The domain objects model the relationships; `DataStore` coordinates global consistency.**
-
----
-
-# 🔐 Data Consistency
-
-Before inserting an entity, the system validates the relevant constraints.
-
-Conceptually:
-
-```text
-Request insertion
-       │
-       ▼
-Validate input
-       │
-       ▼
-Check ID uniqueness
-       │
-       ▼
-Check name uniqueness
-       │
-       ▼
-Create entity
-       │
-       ▼
-Update indexes
-       │
-       ▼
-Attach to parent
-       │
-       ▼
-Add to master collection
-```
-
-This prevents invalid or partially registered entities from entering the system.
-
-The same principle applies when editing and deleting entities.
-
----
-
-# 🌳 Custom Trie Indexing
-
-The project implements a custom Trie rather than relying exclusively on built-in map structures.
-
-Two global indexes are maintained:
-
-```text
-Name Trie
-```
-
-and:
-
-```text
-ID Trie
-```
-
-They collectively index all entity types:
-
-```text
                  DataStore
-                    │
-          ┌─────────┴─────────┐
-          ▼                   ▼
-      Name Trie             ID Trie
-          │                   │
-    ┌─────┼─────┐       ┌─────┼─────┐
-    ▼     ▼     ▼       ▼     ▼     ▼
-  Sport  Club Member  Sport  Club Member
+                /         \
+               /           \
+        Name Trie          ID Trie
+          / | \             / | \
+       Sport Club Member  Sport Club Member
 ```
 
-This avoids maintaining separate indexing infrastructure for every entity type.
+The terminal node stores the reference to the corresponding entity.
 
 ---
 
-# 🔍 Why Use a Trie?
+## Why a custom Trie?
 
-A linear search over a collection has a worst-case complexity of:
+A linear search through a collection has a worst-case cost of:
 
-```text
-O(n)
-```
+`O(n)`
 
-where `n` is the number of stored entities.
+where `n` is the number of stored objects.
 
-A Trie instead follows the structure of the key itself.
+The Trie follows the characters of the key instead.
 
-For a key such as:
+For example:
 
 ```text
 FOOTBALL
-```
 
-the search follows approximately:
-
-```text
 F → O → O → T → B → A → L → L
 ```
 
-The lookup therefore depends primarily on:
+The search therefore depends on the key rather than scanning every entity.
 
-* the key length `L`,
-* and the number of possible characters `Σ` at each level.
+For this implementation:
 
-It does **not** require scanning every stored entity.
+`O(L × Σ)`
 
----
+where:
 
-# ⚙️ Trie Complexity
-
-Let:
-
-* `n` = number of stored entities
-* `L` = length of the searched key
+* `L` = key length
 * `Σ` = alphabet size
 
-For the linked-sibling Trie implementation, lookup is approximately:
+The application uses a bounded alphabet:
 
-```text
-O(L × Σ)
-```
+* names → at most 26 relevant letters
+* IDs → 10 digits
 
-in the worst case.
+and the input length is bounded by the application's validation rules.
 
-For the application's constraints:
+So the important practical property is:
 
-```text
-Name alphabet ≤ 26 characters
-ID alphabet ≤ 10 digits
-```
+> Increasing the number of stored Sports, Clubs, and Members does not directly increase the Trie path length for a particular key.
 
-and key lengths are bounded by the application's input constraints.
-
-Therefore:
-
-```text
-Name lookup ≈ O(26L)
-ID lookup   ≈ O(10L)
-```
-
-Because `L` and `Σ` are bounded independently of the number of entities, the Trie lookup cost is **effectively independent of `n` for this application's bounded input domain**.
-
-### Important distinction
-
-This project does **not** claim that Trie lookup is mathematically `O(1)` for arbitrary inputs.
-
-The defensible statement is:
-
-> **Trie operations are `O(L × Σ)`, and because key length and alphabet size are bounded by the application's constraints, their practical cost remains bounded as the number of stored entities grows.**
-
-That distinction is important when analyzing algorithmic complexity correctly.
+This is why the Trie is useful here.
 
 ---
 
-# 🧩 Trie Node Representation
+## Trie node representation
 
-The Trie does not allocate a fixed array of children at every node.
+The Trie uses a **first-child / next-sibling** representation rather than allocating a fixed child array for every node.
 
-Instead, nodes use a linked-sibling representation conceptually similar to:
+Conceptually, a node contains:
 
-```text
-TrieNode
-├── value
-├── firstChild
-├── nextSibling
-└── dataPointer
-```
+<table>
+<tr>
+<td><code>value</code></td>
+<td>Character stored by the node</td>
+</tr>
+<tr>
+<td><code>firstChild</code></td>
+<td>First node representing the next character</td>
+</tr>
+<tr>
+<td><code>nextSibling</code></td>
+<td>Next character available at the same level</td>
+</tr>
+<tr>
+<td><code>dataPointer</code></td>
+<td>Entity associated with a complete key</td>
+</tr>
+</table>
 
 A level can therefore look like:
 
@@ -406,220 +315,71 @@ A level can therefore look like:
 A → B → C → D
 ```
 
-rather than allocating something equivalent to:
+instead of reserving a complete 26-position child array for every node.
 
-```text
-[A, B, C, D, E, F, ...]
-```
+### The tradeoff
 
-for every node.
+This representation saves unused child references, but character lookup within a level can require walking the sibling list.
 
----
+So the design deliberately trades:
 
-# 💾 Space-Time Tradeoff
+**less structural allocation**
 
-The custom Trie deliberately makes a tradeoff.
+for:
 
-### Fixed child-array Trie
+**more local traversal**
 
-```text
-Node
- ├── A
- ├── B
- ├── C
- ├── ...
- └── Z
-```
-
-**Advantages**
-
-* Direct child access
-
-**Disadvantages**
-
-* Many unused references can exist
-* Memory usage grows with the allocated alphabet per node
-
-### Linked-sibling Trie
-
-```text
-A → B → C
-```
-
-**Advantages**
-
-* Only existing nodes are allocated
-* Better suited to sparse character paths
-* Avoids a full child-reference array at every node
-
-**Disadvantages**
-
-* Finding a character can require traversing sibling nodes
-
-The implementation therefore trades some local traversal work for a more compact sparse representation.
+Given the small bounded alphabet of the application, that tradeoff is reasonable.
 
 ---
 
-# ➕ Trie Insertion
+# Data consistency
 
-Insertion follows the key character-by-character.
+One of the less visible parts of the project is that an entity does not live in only one place.
+
+A valid entity may simultaneously exist in:
 
 ```text
-Input key
-   │
-   ▼
-Validate / normalize
-   │
-   ▼
-Traverse existing nodes
-   │
-   ├── Character exists
-   │       ↓
-   │    Continue
-   │
-   └── Character absent
-           ↓
-       Create node
-           │
-           ▼
-     Reach terminal node
-           │
-           ▼
-     Store object reference
+Master Collection
+      │
+      ├── Name Trie
+      │
+      ├── ID Trie
+      │
+      └── Parent's child collection
 ```
 
-If the terminal node already contains an object, the insertion is rejected as a duplicate.
+The application therefore has to treat these structures as one logical state.
+
+`DataStore` is responsible for coordinating changes between them.
+
+### Insert
+
+```text
+Validate
+   ↓
+Check ID
+   ↓
+Check name
+   ↓
+Create object
+   ↓
+Update indexes
+   ↓
+Attach to parent
+   ↓
+Commit
+```
+
+The important part is that the object should not be considered successfully inserted if the supporting structures cannot be updated consistently.
 
 ---
 
-# 🔎 Trie Search
+# Editing indexed data
 
-Search follows the same path created during insertion.
+Changing an indexed property is not just a setter call.
 
-For:
-
-```text
-FOOTBALL
-```
-
-the algorithm traverses:
-
-```text
-F
-↓
-O
-↓
-O
-↓
-T
-↓
-B
-↓
-A
-↓
-L
-↓
-L
-↓
-dataPointer
-```
-
-If the required path does not exist, the search terminates without scanning unrelated entities.
-
----
-
-# 🗑️ Trie Deletion
-
-Deletion must preserve nodes shared by other keys.
-
-Suppose the Trie contains:
-
-```text
-A
-└── B
-    └── C
-        └── data
-```
-
-After removing the key, the terminal data reference can be cleared.
-
-Nodes are then pruned from the bottom upward only when they are no longer required.
-
-A node can be removed when:
-
-```text
-dataPointer == null
-```
-
-and:
-
-```text
-no children
-```
-
-This prevents deletion of one key from destroying shared prefixes belonging to other keys.
-
----
-
-# 🔗 Linked-Sibling Integrity
-
-Sibling nodes are connected as linked lists.
-
-For example:
-
-```text
-A → B → C
-```
-
-Deleting `B` requires reconnecting the list:
-
-```text
-A → C
-```
-
-Deleting the first node requires updating the parent:
-
-```text
-B → C
-```
-
-This makes deletion more complex than simply clearing a reference, but allows the sparse Trie representation to remain structurally correct.
-
----
-
-# ✏️ Editing Indexed Data
-
-The Trie intentionally exposes primitive operations rather than application-specific editing logic.
-
-Its core responsibilities are:
-
-```text
-insert()
-search()
-delete()
-```
-
-An entity rename can therefore be expressed at the higher application layer as:
-
-```text
-delete(oldKey)
-        ↓
-modify object
-        ↓
-insert(newKey)
-```
-
-This keeps application semantics outside the data structure itself.
-
-The Trie remains reusable.
-
----
-
-# 🔄 Transaction-Style Updates
-
-Changing an indexed property creates a consistency problem.
-
-For example:
+Suppose:
 
 ```text
 Football
@@ -631,250 +391,191 @@ becomes:
 Soccer
 ```
 
-The old index and new index must not become inconsistent.
+The old key must disappear from the index and the new key must be registered.
 
 Conceptually:
 
 ```text
-        Edit Entity
-             │
-             ▼
-      Remove old index
-             │
-             ▼
-       Modify entity
-             │
-             ▼
-      Insert new index
-          /       \
-         /         \
-    Success       Failure
-       │             │
-       ▼             ▼
-    Commit        Rollback
+remove old index
+       ↓
+modify entity
+       ↓
+insert new index
 ```
 
-If a later step fails, the previous state can be restored.
+If a later operation fails, the previous state can be restored.
 
-This prevents partially completed updates from leaving the application with mismatched entity and index state.
+This makes the edit operation behave like a small transaction at the application level.
+
+The Trie itself remains unaware of this concept.
+
+It only provides primitives such as:
+
+```text
+insert()
+search()
+delete()
+```
+
+`DataStore` composes those primitives into higher-level operations.
 
 ---
 
-# 🗑️ Cascade Deletion
+# Duplicate detection
 
-The ownership hierarchy naturally defines the deletion hierarchy.
+Before insertion, the system checks the relevant indexes.
 
-## Delete Member
+This protects the application's uniqueness constraints:
+
+```text
+ID already exists?
+        → reject
+
+Name already exists?
+        → reject
+```
+
+The check happens before the new entity is committed to the master structures.
+
+This also allows the same indexes to serve two purposes:
+
+<table>
+<tr>
+<td><b>Lookup</b></td>
+<td>Find an entity by its key</td>
+</tr>
+<tr>
+<td><b>Validation</b></td>
+<td>Determine whether a key is already occupied</td>
+</tr>
+</table>
+
+---
+
+# Cascade deletion
+
+The ownership hierarchy determines how deletion propagates.
+
+### Member
 
 ```text
 Member
-  │
-  ├── remove from indexes
-  ├── remove from master collection
-  └── remove from parent Club
+ ├─ remove from parent Club
+ ├─ remove from master collection
+ ├─ remove from Name Trie
+ └─ remove from ID Trie
 ```
 
-## Delete Club
+### Club
 
 ```text
 Club
-  │
-  ├── delete Members
-  │
-  ├── remove from indexes
-  ├── remove from master collection
-  └── remove from parent Sport
+ ├─ delete its Members
+ ├─ remove from parent Sport
+ ├─ remove from master collection
+ ├─ remove from Name Trie
+ └─ remove from ID Trie
 ```
 
-## Delete Sport
+### Sport
 
 ```text
 Sport
-  │
-  ├── delete Clubs
-  │     │
-  │     └── delete Members
-  │
-  ├── remove from indexes
-  ├── remove from master collection
-  └── remove from parent relationship
+ ├─ delete its Clubs
+ │    └─ delete their Members
+ ├─ remove from master collection
+ ├─ remove from Name Trie
+ └─ remove from ID Trie
 ```
 
-This ensures that deleting a parent does not leave orphaned child objects or stale index entries.
+The important invariant is that deleting an object should not leave behind an orphaned child or stale index entry.
 
 ---
 
-# 🔎 Searching
+# Algorithms
 
-The system supports multiple search strategies because each has different assumptions and performance characteristics.
+The project contains separate implementations for searching and sorting.
 
-## 1. Trie Search
+<details>
+<summary><b>Search algorithms</b></summary>
 
-```text
-Complexity: O(L × Σ)
-```
+### Linear Search
 
-Best suited for indexed name and ID lookup.
+**Complexity:** `O(n)`
 
-Its cost is primarily determined by the key rather than the number of entities.
+Checks elements sequentially.
 
----
+It does not require sorted data and is useful when the collection is small or unsorted.
 
-## 2. Linear Search
+### Binary Search
 
-```text
-Complexity: O(n)
-```
+**Complexity:** `O(log n)`
 
-The collection is traversed sequentially:
+Requires the searched collection to be ordered according to the same comparison criterion used by the search.
 
-```text
-A → B → C → D → ...
-```
+### Trie Search
 
-Linear search requires no ordering and is useful when:
+**Complexity:** `O(L × Σ)`
 
-* the collection is unsorted,
-* the dataset is small,
-* or a complete scan is acceptable.
+Uses the custom indexes and depends primarily on the key rather than the number of stored entities.
 
----
+</details>
 
-## 3. Binary Search
+<details>
+<summary><b>Sorting algorithms</b></summary>
 
-```text
-Complexity: O(log n)
-```
+| Algorithm      |   Complexity |
+| -------------- | -----------: |
+| Bubble Sort    |      `O(n²)` |
+| Selection Sort |      `O(n²)` |
+| Merge Sort     | `O(n log n)` |
 
-Binary search repeatedly eliminates approximately half of the remaining search space.
-
-Its key requirement is that the searched collection is ordered according to the same comparison criterion used by the search.
-
----
-
-# 📊 Sorting Algorithms
-
-The project implements three classical sorting algorithms.
-
-| Algorithm      | Time Complexity | Main Characteristic                |
-| -------------- | --------------: | ---------------------------------- |
-| Bubble Sort    |         `O(n²)` | Simple adjacent comparisons        |
-| Selection Sort |         `O(n²)` | Repeated minimum/maximum selection |
-| Merge Sort     |    `O(n log n)` | Divide-and-conquer                 |
-
-These algorithms are implemented independently so their behavior and complexity can be studied and compared.
-
----
-
-# 🧬 Generic Sorting
-
-The sorting system is not tied to a specific entity type.
-
-Conceptually:
-
-```java
-sort(list, comparator)
-```
-
-The algorithm can therefore operate on:
-
-```text
-Sport
-Club
-Member
-```
-
-without rewriting the sorting algorithm for each class.
-
-The `Comparator` determines the ordering criterion.
+The algorithms use generic collections and comparators, allowing the same implementation to work with different entity types and sorting criteria.
 
 For example:
 
 ```text
 Sort Sports by name
 Sort Clubs by name
+Sort Members by name
 Sort Members by score
-Sort entities by another property
 ```
 
-The algorithm remains unchanged.
+The sorting algorithm does not need to know what the object represents.
 
-This separates:
-
-```text
-How to sort
-```
-
-from:
-
-```text
-What ordering means
-```
+</details>
 
 ---
 
-# 📋 Sorting Copies Instead of Master Collections
+# Search + Sort
 
-Sorting is performed on working copies rather than permanently modifying the master collections.
+Binary search creates a useful example of an algorithmic tradeoff.
+
+The application can work on a copy of the master collection:
 
 ```text
 Master Collection
        │
-       ├── copy
-       │
-       ▼
- Working Collection
-       │
-       ▼
- Sorting Algorithm
-       │
-       ▼
- Sorted Result
+       └── copy
+            ↓
+       Sorting Algorithm
+            ↓
+       Sorted Collection
+            ↓
+       Binary Search
 ```
 
-This preserves the underlying application state.
+The original collection is not permanently reordered just to perform a search.
 
-It also allows different sorting algorithms or comparison criteria to be tested without permanently changing the order of the master data.
+This also makes it possible to compare different sorting algorithms on the same underlying data.
 
 ---
 
-# 🔬 Search + Sort Pipeline
+# Complexity
 
-Binary search can be combined with sorting:
+For the main operations:
 
-```text
-Master Collection
-       │
-       ▼
-     Copy
-       │
-       ▼
-Selected Sort
-       │
-       ▼
-Sorted Collection
-       │
-       ▼
-Binary Search
-```
-
-This demonstrates an important algorithmic tradeoff:
-
-> Binary search is fast per lookup, but requires an ordered dataset.
-
-If sorting is performed only once and many searches follow, the preprocessing cost can become worthwhile.
-
----
-
-# 📈 Complexity Summary
-
-Let:
-
-* `n` = number of entities
-* `L` = key length
-* `Σ` = alphabet size
-
-| Operation      |   Complexity |
+| Operation      |         Time |
 | -------------- | -----------: |
 | Trie Search    |   `O(L × Σ)` |
 | Trie Insert    |   `O(L × Σ)` |
@@ -885,184 +586,168 @@ Let:
 | Selection Sort |      `O(n²)` |
 | Merge Sort     | `O(n log n)` |
 
-### Application-specific observation
+### About `O(1)`
 
-For the Trie:
+The Trie is **not described as universally `O(1)`**.
 
-```text
-Σ ≤ 26 for names
-Σ ≤ 10 for numeric IDs
-```
+Its theoretical cost depends on the key:
 
-and key length is bounded by application constraints.
+`O(L × Σ)`
 
-Therefore, Trie operations remain bounded with respect to the number of stored entities.
+However, this application places explicit bounds on `L` and `Σ`.
 
-This is fundamentally different from:
+Therefore, with respect to the number of stored entities `n`, the Trie operation remains effectively bounded.
 
-```text
-Linear Search → O(n)
-```
-
-where the cost grows directly with the number of entities.
+That is the useful property of the implementation—not a blanket claim that every Trie operation is mathematically constant time.
 
 ---
 
-# ⚖️ Design Tradeoffs
+# Design decisions
 
-The project deliberately does not attempt to optimize every metric simultaneously.
+<details>
+<summary><b>Why keep master collections and indexes?</b></summary>
 
-Instead, it makes explicit tradeoffs.
+The collections are useful for traversal, displaying data, sorting, and general application operations.
 
-### Memory
+The Tries provide indexed access.
 
-Additional Trie indexes consume memory.
+They solve different problems, so keeping both avoids forcing every operation through a single structure.
 
-### Lookup
+</details>
 
-The indexes reduce the need for repeated linear scans.
+<details>
+<summary><b>Why use one Name Trie and one ID Trie?</b></summary>
 
-### Implementation complexity
+The indexing logic is the same regardless of whether the indexed object is a Sport, Club, or Member.
 
-The custom Trie is more complex than using a built-in associative container.
+Sharing the indexes avoids duplicating the same data structure implementation for each entity type.
 
-### Reusability
+</details>
 
-The Trie provides an explicit abstraction that can be reused independently of the GUI.
+<details>
+<summary><b>Why use first-child / next-sibling nodes?</b></summary>
 
-### Maintainability
+A fixed child array can allocate many references that are never used.
 
-Separating indexing, domain objects, algorithms, and application coordination makes individual components easier to reason about.
+The linked representation stores only the nodes that actually occur.
 
-The architecture therefore represents a deliberate tradeoff:
+The tradeoff is additional traversal within a sibling list.
 
-```text
-More structural complexity
-          ↓
-Better indexing
-          ↓
-Less dependence on linear scans
-```
+</details>
+
+<details>
+<summary><b>Why are sorting operations performed on copies?</b></summary>
+
+The master collections represent the application's underlying state.
+
+Sorting a temporary copy allows the application to display or search ordered data without changing the original collection's ordering.
+
+</details>
+
+<details>
+<summary><b>Why is edit implemented outside the Trie?</b></summary>
+
+`edit()` is an application-level concept.
+
+The Trie only needs primitive operations such as insertion and deletion.
+
+`DataStore` can combine those primitives to implement a higher-level edit while handling consistency and rollback.
+
+</details>
 
 ---
 
-# 🧱 Project Structure
+# Project Structure
 
 ```text
-SportsManagementSystem/
+src/
+├── entities/
+│   ├── Sport.java
+│   ├── Club.java
+│   └── Member.java
 │
-├── src/
-│   │
-│   ├── Main.java
-│   ├── DataStore.java
-│   │
-│   ├── entities/
-│   │   ├── Sport.java
-│   │   ├── Club.java
-│   │   └── Member.java
-│   │
-│   ├── trie/
-│   │   ├── Trie.java
-│   │   └── TrieNode.java
-│   │
-│   ├── search/
-│   │   └── SearchEngine.java
-│   │
-│   ├── sorting/
-│   │   └── SortingAlgorithms.java
-│   │
-│   └── gui/
-│       └── MainWindow.java
+├── trie/
+│   ├── Trie.java
+│   └── TrieNode.java
 │
-├── run.bat
-├── README.md
-└── ...
+├── search/
+│   └── SearchEngine.java
+│
+├── sorting/
+│   └── SortingAlgorithms.java
+│
+├── gui/
+│   └── MainWindow.java
+│
+├── DataStore.java
+└── Main.java
 ```
 
-> **Note:** Adjust the tree above if the actual repository package structure differs. The README should describe the real repository rather than an idealized structure.
+The exact structure should match the repository if the package layout changes.
 
 ---
 
-# 🛠️ Technology Stack
+# Technology
 
-| Technology           | Purpose                               |
-| -------------------- | ------------------------------------- |
-| **Java**             | Core application language             |
-| **Java Swing**       | Desktop graphical interface           |
-| **OOP**              | Domain and architectural modeling     |
-| **Generics**         | Reusable algorithms                   |
-| **Comparator**       | Flexible sorting criteria             |
-| **ArrayList / List** | Master collections and relationships  |
-| **Custom Trie**      | Name and ID indexing                  |
-| **Git / GitHub**     | Version control and source management |
+| Technology           | Role                 |
+| -------------------- | -------------------- |
+| **Java 17+**         | Application language |
+| **Java Swing**       | Desktop GUI          |
+| **Generics**         | Reusable algorithms  |
+| **Comparator**       | Flexible ordering    |
+| **ArrayList / List** | Entity collections   |
+| **Custom Trie**      | Name and ID indexing |
+| **Git**              | Version control      |
 
 ---
 
-# 🚀 Getting Started
+# Running the project
 
-## Requirements
+### Requirements
 
-* **JDK 17 or newer**
+* JDK 17 or newer
 * Windows
-* No external runtime libraries required if the project uses only the standard Java platform
+* Standard Java libraries
 
-## Run
+### Run
 
-From the project directory:
+If the repository contains the batch file:
 
 ```bash
 run.bat
 ```
 
-Alternatively, compile and run the project using your preferred Java IDE or JDK tooling.
+The project can also be opened and executed from a Java IDE using the application's main class.
 
 ---
 
-# 🖥️ Application
+# Screenshots
 
-The graphical interface provides access to the major operations of the system:
+> Screenshots can be added here as the project evolves.
 
-```text
-Sports
-├── Create
-├── Edit
-├── Delete
-└── Search
+A useful README should eventually include **2–4 real screenshots** rather than decorative generated graphics:
 
-Clubs
-├── Create
-├── Edit
-├── Delete
-└── Search
+1. Main application window
+2. Entity management screen
+3. Search / sorting interface
+4. Example of the hierarchical data
 
-Members
-├── Create
-├── Edit
-├── Delete
-└── Search
-
-Algorithms
-├── Linear Search
-├── Binary Search
-├── Bubble Sort
-├── Selection Sort
-└── Merge Sort
-```
+Real screenshots are much more convincing for a portfolio than artificial diagrams.
 
 ---
 
-# 🎓 What This Project Demonstrates
+# What the project demonstrates
 
-This project demonstrates more than CRUD implementation.
+This project brought several topics together in one application:
 
-### Data Structures
+**Data structures**
 
-* Custom Trie
-* Linked sibling representation
+* Trie
+* Linked structures
 * Hierarchical object relationships
-* Indexed data access
+* Indexing
 
-### Algorithms
+**Algorithms**
 
 * Linear Search
 * Binary Search
@@ -1070,180 +755,67 @@ This project demonstrates more than CRUD implementation.
 * Selection Sort
 * Merge Sort
 
-### Software Engineering
+**Software design**
 
-* Separation of responsibilities
 * Encapsulation
-* Abstraction boundaries
-* Controlled ownership
+* Abstraction
+* Ownership
+* Separation of responsibilities
 * Reusable interfaces
 * Centralized consistency management
-* Rollback strategies
-* Cascade operations
 
-### Complexity Analysis
-
-The project explicitly considers:
+**Complexity analysis**
 
 * Time complexity
-* Space complexity
 * Input bounds
-* Search strategy
-* Indexing tradeoffs
-* Sorting preprocessing costs
+* Search tradeoffs
+* Sorting costs
+* Space/time tradeoffs
+
+The main engineering problem was not writing each algorithm independently. It was deciding **where each responsibility belongs and how the structures remain consistent when one operation affects several of them.**
 
 ---
 
-# 💡 Engineering Principles
+# Future work
 
-Several broader principles guided the design.
+Possible extensions include:
 
-### 1. Separate ownership from coordination
-
-Domain objects model their local relationships.
-
-`DataStore` coordinates global consistency.
-
-### 2. Keep abstractions small
-
-A data structure should expose the operations required to use it without exposing its internal representation.
-
-### 3. Reuse algorithms
-
-Sorting and searching should operate on generic collections instead of being rewritten for every entity type.
-
-### 4. Make invariants explicit
-
-Operations should preserve relationships between:
-
-```text
-Master Collections
-        ↕
-Indexes
-        ↕
-Entity Relationships
-```
-
-### 5. Analyze the actual input domain
-
-Complexity should be evaluated using realistic constraints rather than casually labeling an operation `O(1)`.
-
----
-
-# 📐 Core Invariants
-
-The system is designed around several consistency conditions.
-
-For every valid entity:
-
-```text
-Entity exists in the master collection
-```
-
-and:
-
-```text
-Entity is represented by its required indexes
-```
-
-and:
-
-```text
-Parent-child relationships remain valid
-```
-
-For an indexed key:
-
-```text
-Key → Entity
-```
-
-must correspond to an existing entity.
-
-Deletion and editing therefore require coordinated updates across multiple structures.
-
-This is one reason why `DataStore` acts as the central consistency boundary.
-
----
-
-# 🔭 Possible Future Improvements
-
-Potential extensions include:
-
-* Persistent database storage
-* Unit and integration testing
-* Automated benchmarking
-* Prefix-based Trie search
-* Case-insensitive indexing
-* Serialization and import/export
-* Database-backed persistence
-* More advanced balanced search structures
-* Concurrency support
+* Unit tests for the Trie and algorithms
 * Automated invariant testing
-* Performance profiling for larger datasets
-
-These are **future directions**, not claims about functionality currently implemented.
-
----
-
-# 📚 Project Context
-
-This project was developed as a practical exercise in:
-
-**Data Structures + Algorithms + Object-Oriented Programming + Software Design**
-
-The goal was not merely to produce a working interface, but to understand how data structures and algorithms can be integrated into a larger software architecture.
-
-The project therefore focuses on the relationship between:
-
-```text
-Data Structures
-       +
-Algorithms
-       +
-Architecture
-       +
-Consistency
-       +
-User Interface
-```
-
-rather than treating each topic as an isolated implementation exercise.
+* Performance benchmarking
+* Persistent storage
+* Import/export
+* Prefix-based Trie search
+* Database integration
+* More extensive validation
+* Larger-scale performance testing
 
 ---
 
-# 👨‍💻 About
+## Author
 
-I'm **Amr Ahmad**, a Computer Science student interested in:
+**Amr Ahmad**
 
-* Software Engineering
-* Data Structures & Algorithms
-* Backend Development
-* Databases
-* Data Analysis
-* Artificial Intelligence
-* Computational problem solving
+Computer Science student interested in:
 
-I enjoy building systems that require understanding **why** a design works, not just making the code produce the desired output.
+`Software Engineering · Algorithms · Data Structures · Backend Development · Databases · Data Analysis · AI`
 
-My focus is on developing strong computer-science fundamentals and applying them to increasingly complex software and data systems.
+I use projects like this to strengthen the connection between theoretical computer science and practical software design.
 
----
+<p align="center">
 
-# 🔗 Connect
+<a href="https://github.com/Amr-Ahmad-dev">
+<img src="https://img.shields.io/badge/GitHub-Amr--Ahmad--dev-181717?style=for-the-badge&logo=github&logoColor=white">
+</a>
 
-**GitHub:**
-https://github.com/Amr-Ahmad-dev
+<a href="https://www.linkedin.com/in/amrahmad...">
+<img src="https://img.shields.io/badge/LinkedIn-Amr_Ahmad-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white">
+</a>
 
-**LinkedIn:**
-https://www.linkedin.com/in/amrahmadsalah
+</p>
 
 ---
 
 <p align="center">
-
-### Built to explore how data structures, algorithms, and software architecture fit together.
-
-**Java · Algorithms · Data Structures · OOP · Trie · Search · Sorting**
-
+<sub>Java · Data Structures · Algorithms · Trie · Search · Sorting · OOP · Software Architecture</sub>
 </p>
