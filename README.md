@@ -5,7 +5,19 @@
 ### Java · Data Structures · Algorithms · Object-Oriented Design
 
 A desktop sports management application built around a custom Trie index, hierarchical ownership, reusable search and sorting algorithms, and centralized data consistency.
+<br>
+<p align="center">
 
+<a href="https://github.com/Amr-Ahmad-dev">
+<img src="https://img.shields.io/badge/GitHub-Amr--Ahmad--dev-181717?style=for-the-badge&logo=github&logoColor=white">
+</a>
+
+<a href="https://www.linkedin.com/in/amrahmad...">
+<img src="https://img.shields.io/badge/LinkedIn-Amr_Ahmad-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white">
+</a>
+
+</p>
+</br>
 <br>
 
 [![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat-square\&logo=openjdk\&logoColor=white)](https://www.oracle.com/java/)
